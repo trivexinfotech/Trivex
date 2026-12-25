@@ -61,7 +61,7 @@ export function Navbar() {
             className="inline-flex items-center gap-2 rounded-xl bg-orange px-4 py-2.5 text-sm font-semibold text-navy hover:opacity-90"
           >
             <WhatsAppIcon />
-            <span className="hidden sm:inline">Chat on WhatsApp</span>
+            <span className="hidden sm:inline">Message on WhatsApp</span>
             <span className="sm:hidden">WhatsApp</span>
           </a>
 
