@@ -1,16 +1,11 @@
-import { DemoBanner } from "@/components/demos/DemoBanner";
-import { ClinicLandingDemo } from "@/components/demos/ClinicLandingDemo";
+import { ClinicDemo } from "@/components/ClinicDemo";
+
 export const metadata = {
-    title: "Clinic & Service Landing Page Concept Demo",
-    description: "Mobile-first concept demo built for paid search traffic with clear clinic hours, services, and sticky enquiry bar.",
-    robots: {
-        index: false,
-        follow: false,
-    },
+  title: "Clinic Landing Page Concept Demo",
+  description: "Mobile-first concept demo for a local clinic landing page.",
+  robots: { index: false, follow: false },
 };
+
 export default function ClinicLandingDemoPage() {
-    return (<>
-      <DemoBanner />
-      <ClinicLandingDemo />
-    </>);
+  return <ClinicDemo />;
 }
