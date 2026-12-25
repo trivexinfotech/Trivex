@@ -1,68 +1,63 @@
-import { siteConfig } from "@/data/site";
-import { AD_SPEND_DISCLOSURE } from "@/data/content";
+import { AD_SPEND_NOTE, siteConfig } from "@/data/site";
 
-// DRAFT LEGAL COPY: Review and tailor with qualified legal counsel before public launch.
+// DRAFT LEGAL COPY: Review with qualified legal counsel before public launch.
 
 export const PRIVACY_DOC = {
-  accentClass: "border-blue",
-  eyebrowClass: "text-blue-ink",
   title: "Privacy Policy",
   sections: [
     {
-      heading: "1. Enquiry data we collect",
+      heading: "1. Enquiry details we collect",
       paragraphs: [
-        `When you submit the contact form on ${siteConfig.brandName}, we collect your name, business type, phone or WhatsApp number, selected services, and project message solely to respond to your enquiry and prepare a scope or quote.`,
+        `When you fill out the contact form on ${siteConfig.brandName}, we collect your name, business type, phone or WhatsApp number, selected services, and message so we can reply with a plan and quote.`,
       ],
     },
     {
-      heading: "2. Email processing and WhatsApp handoff",
+      heading: "2. Email delivery and WhatsApp",
       paragraphs: [
-        `When automated email delivery is active, enquiry details are sent through Resend to our business inbox (${siteConfig.email}). If automated email delivery is not active or fails, we do not store your enquiry silently and instead provide a direct WhatsApp link so you remain in control of sending your message.`,
+        `When email delivery is turned on, enquiries go to ${siteConfig.email} via Resend. When email delivery is off or fails, we tell you clearly and give you a pre-filled WhatsApp link instead.`,
       ],
     },
     {
-      heading: "3. Cookies, analytics and advertising pixels",
+      heading: "3. Cookies and analytics",
       paragraphs: [
-        "Optional analytics or advertising scripts (such as Google Analytics, Google Tag Manager, or Meta Pixel) are only enabled when configured for this deployment and only load after you grant consent in the cookie banner. You may decline optional tracking at any time without losing access to the site or WhatsApp contact.",
+        "Optional analytics scripts load only when configured for this site and only after you click Accept on the cookie bar.",
       ],
     },
     {
-      heading: "4. Contact and data requests",
+      heading: "4. Contact",
       paragraphs: [
-        `To update or delete enquiry details you have shared with ${siteConfig.brandName}, email ${siteConfig.email}.`,
+        `To ask about or delete enquiry details you shared with ${siteConfig.brandName}, email ${siteConfig.email}.`,
       ],
     },
   ],
 };
 
 export const TERMS_DOC = {
-  accentClass: "border-coral",
-  eyebrowClass: "text-coral",
   title: "Terms of Engagement",
   sections: [
     {
-      heading: "1. Proposals and project scope",
+      heading: "1. Scope and quotes",
       paragraphs: [
-        `All websites, online stores, dashboards, SEO work, and care plans provided by ${siteConfig.brandName} are quote-based and agreed in writing before work starts. Concept demos shown on this site are illustrative examples and do not represent real client metrics.`,
+        `All websites, stores, SEO work, and care plans from ${siteConfig.brandName} are quoted and agreed in writing before work begins. Sample layouts shown on this site are demos, not real client numbers.`,
       ],
     },
     {
-      heading: "2. Advertising spend and platform fees",
+      heading: "2. Ad spend and accounts",
       paragraphs: [
-        AD_SPEND_DISCLOSURE,
-        `Client accounts remain the property of the business owner. ${siteConfig.brandName} does not guarantee specific search rankings or ad return projections.`,
+        AD_SPEND_NOTE,
+        `Your domain, hosting, and ad accounts stay in your name. ${siteConfig.brandName} does not promise specific Google rankings or guaranteed ad returns.`,
       ],
     },
     {
-      heading: "3. Ongoing care and updates",
+      heading: "3. Monthly care",
       paragraphs: [
-        "Monthly care covers agreed content updates, backups, security checks, and technical support. Major new features outside the agreed monthly scope are quoted separately.",
+        "Monthly care covers agreed updates, backups, security checks, and support. Larger new features are quoted separately.",
       ],
     },
     {
-      heading: "4. Enquiries",
+      heading: "4. Questions",
       paragraphs: [
-        `Questions about these draft terms can be directed to ${siteConfig.email}.`,
+        `Email ${siteConfig.email} with any questions about these draft terms.`,
       ],
     },
   ],
