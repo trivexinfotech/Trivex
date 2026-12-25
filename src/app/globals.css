@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cyan: #0EF3F8;
+  --color-sky: #12CFFD;
+  --color-blue: #337EF2;
+  --color-blue-ink: #1D5FD1;
+  --color-indigo: #6A5BF6;
+  --color-violet: #941BFF;
+  --color-coral: #FE517C;
+  --color-orange: #FF9E52;
+  --color-ink: #0D152D;
+  --color-body: #475569;
+  --color-paper: #FFFFFF;
+  --color-mist: #F6F9FC;
+  --color-frost: #F0F5FA;
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+
+  --radius-sharp: 2px;
+  --radius-edge: 4px;
+
+  --background-image-spectrum: linear-gradient(120deg, #0EF3F8, #337EF2 25%, #941BFF 55%, #FE517C 78%, #FF9E52);
+  --background-image-cta: linear-gradient(120deg, #FF9E52, #FE517C);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-body);
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Display typography: expanded Archivo echoing the wide TRIVEX wordmark */
+.font-display-wide {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .font-display-wide {
+    font-variation-settings: "wdth" 122;
+  }
+}
+
+.hero-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 6vw, 4.75rem);
+  line-height: 1.04;
+  font-weight: 700;
+  font-variation-settings: "wdth" 116;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+@media (min-width: 768px) {
+  .hero-display {
+    font-variation-settings: "wdth" 122;
+  }
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+/* 60-degree Folded Light geometry utilities (tan 30 deg ≈ 0.57735) */
+.chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 24px, 100% 100%, 0 100%);
+}
+
+.chamfer-tr-lg {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 38px, 100% 100%, 0 100%);
+}
+
+.chamfer-diagonal {
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+.chamfer-btn {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 17px, 100% 100%, 10px 100%, 0 calc(100% - 17px));
+}
+
+.band-cut-top-60 {
+  clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%);
+}
+
+.band-cut-both-60 {
+  clip-path: polygon(0 32px, 100% 0, 100% calc(100% - 32px), 0 100%);
+}
+
+@media (min-width: 768px) {
+  .band-cut-top-60 {
+    clip-path: polygon(0 52px, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .band-cut-both-60 {
+    clip-path: polygon(0 56px, 100% 0, 100% calc(100% - 56px), 0 100%);
+  }
+}
+
+/* Crisp 1px specular light edge and layered translucent planes */
+.folded-plane {
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(13, 21, 45, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 40px -24px rgba(13, 21, 45, 0.16);
+}
+
+.folded-plane-glass {
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(13, 21, 45, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 34px -20px rgba(13, 21, 45, 0.18);
+}
+
+/* Navy surface plane: always solid dark navy base so white text retains high contrast */
+.folded-plane-navy {
+  background-color: #131D3A;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 16px 36px -20px rgba(5, 10, 24, 0.6);
+}
+
+/* Unbroken 1px 60-degree chamfered outline button */
+.btn-trivex-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(13, 21, 45, 0.24);
+  padding: 1px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 17px, 100% 100%, 10px 100%, 0 calc(100% - 17px));
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-trivex-outline > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: #FFFFFF;
+  color: #0D152D;
+  font-weight: 600;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 17px, 100% 100%, 10px 100%, 0 calc(100% - 17px));
+  transition: background-color 180ms ease;
+}
+
+.btn-trivex-outline:hover {
+  background-color: #337EF2;
+  transform: translateY(-1px);
+}
+
+.btn-trivex-outline:hover > span {
+  background-color: #F6F9FC;
+}
+
+/* Primary CTA gradient with ink text */
+.btn-trivex-primary {
+  background-image: linear-gradient(120deg, #FF9E52, #FE517C);
+  color: #0D152D;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+.btn-trivex-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+  transform: translateX(-115%);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-trivex-primary:hover::after {
+  transform: translateX(115%);
+}
+
+.btn-trivex-primary:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.06);
+}
+
+/* Accessible focus ring in brand violet */
+:focus-visible {
+  outline: 2px solid #941BFF;
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
